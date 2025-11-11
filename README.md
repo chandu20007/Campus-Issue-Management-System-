@@ -1,4 +1,4 @@
-# Campus Complaint System (CMS)
+# Campus Complaint Issue Managenent System (CMS)
 
 This repository contains a Flask backend and a React + Vite frontend for a campus complaint management system. It supports complaint submission, staff progress updates (media + notes), voting, authentication, and basic admin utilities.
 
