@@ -1,0 +1,595 @@
+/* ========= GLOBAL RESET ========= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Theme variables (brand tokens) */
+:root {
+  --brand-color: #0b5fff;
+  --brand-font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --brand-font-size: 28px;
+  --brand-font-weight: 800;
+  --brand-line-height: 1.05;
+  --brand-margin-bottom: 6px;
+
+  --page-heading-size: 18px;
+  --page-heading-weight: 700;
+
+  /* responsive */
+  --brand-mobile-size: 20px;
+  --page-heading-mobile-size: 16px;
+  /* new header gradient tokens */
+  --brand-gradient-start: #ef4444; /* red */
+  --brand-gradient-end: #3b82f6;   /* blue */
+}
+
+body {
+  background: #f8f9fb;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* App root layout to ensure footer stays at bottom of viewport */
+.app-root {
+  min-height: 100vh; /* full viewport height */
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1 1 auto; /* grow to fill available space so footer is pushed to bottom */
+  display: block;
+}
+
+/* ========= NAVBAR ========= */
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Top-bar and brand layout to match provided header image */
+.nav-inner { width: 100%; }
+.top-bar { display:flex; align-items:center; justify-content:space-between; padding-bottom: 8px; }
+.nav-left { display:flex; align-items:flex-start; }
+.brand { text-decoration: none; color: inherit; }
+.brand-title {
+  color: #fff;
+  font-size: 40px; /* large title like image */
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  display: block;
+}
+
+/* Ensure navbar brand title remains white even if .brand-title is reused elsewhere */
+.site-nav .brand-title {
+  color: #fff;
+}
+
+.nav-right { display:flex; align-items:center; gap: 16px; }
+.nav-right .btn-ghost { background: transparent; border: none; color: #fff; font-weight: 600; cursor: pointer; }
+.nav-right .btn-ghost:hover { opacity: 0.95; }
+
+/* Navigation row beneath the top bar */
+.nav-row { padding-top: 6px; }
+.nav-links { display:flex; align-items:center; gap: 22px; }
+.nav-item { color: #fff; text-decoration: none; font-weight: 600; opacity: 0.95; }
+.nav-item:hover { text-decoration: underline; opacity: 1; }
+
+@media (max-width: 900px) {
+  .brand-title { font-size: 28px; }
+  .nav-links { gap: 14px; font-size: 14px }
+}
+
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-item {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* ========= HERO SECTION ========= */
+.home-hero {
+  position: relative;
+  min-height: 72vh;
+  background: url('/images/campus-bg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Overlay gradient for better text readability */
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.7));
+  z-index: 1;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  width: 100%;
+}
+
+.hero-inner { display: flex; align-items: center; justify-content: flex-start; gap: 3rem; width:100%; }
+
+.hero-copy { max-width: 720px; text-align: left; margin-left: 2rem }
+
+.home-title {
+  font-size: clamp(34px, 5.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.home-sub {
+  font-size: 1.125rem;
+  max-width: 680px;
+  opacity: 0.95;
+  margin-top: 0.6rem;
+}
+
+/* ========= ABOUT / OVERVIEW PANEL ========= */
+.home-bottom-panel {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-radius: 1rem;
+  max-width: 900px;
+  margin: -64px auto 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.home-bottom-panel p {
+  font-size: 1.05rem;
+  color: #333;
+}
+
+/* ========= RAISE COMPLAINT PAGE ========= */
+.raise-page {
+  background: linear-gradient(120deg, #d9e4f5, #f6f9ff);
+  min-height: 100vh;
+  padding: 4rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raise-form-card {
+  background: #fff;
+  padding: 2.5rem 3rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  max-width: 680px; /* slightly wider card so inputs can be larger */
+  width: 100%;
+}
+
+.raise-form-card h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+/* Field label used across forms when not using .form-group wrappers */
+.field-label {
+  display: block;
+  font-weight: 700; /* bolder label for better visibility */
+  color: #212529;
+  margin-bottom: 0.6rem;
+  font-size: 0.98rem;
+}
+
+/* Generic input styles used by components with className="input" */
+.input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #dbe7f5;
+  border-radius: 0.75rem;
+  outline: none;
+  font-size: 1rem;
+  background: #fff;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 4px 18px rgba(75,108,183,0.08);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 1rem;
+  transition: border 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #4b6cb7;
+}
+
+.textarea { min-height:140px; resize:vertical; padding:12px; }
+.textarea-large { min-height:260px; border-radius:12px; padding:16px; font-size:1.02rem }
+
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(24, 40, 72, 0.3);
+}
+
+/* Primary button used across pages (Dashboard/Home) */
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(24,40,72,0.28); }
+.btn-primary.medium { padding: 0.75rem 1.1rem; font-size: 1.05rem; min-width: 160px; }
+.btn-primary.large { padding: 1rem 1.4rem; font-size: 1.15rem; min-width: 260px; }
+
+/* ========= LOGIN PAGE ========= */
+.login-page {
+  background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Backwards-compatible class used by Login/Register components */
+.login-bg {
+  background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  width: 380px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+
+.login-card input,
+.login-card select,
+.login-card textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 1rem;
+}
+
+.login-card input:focus,
+.login-card select:focus,
+.login-card textarea:focus {
+  border-color: #4b6cb7;
+}
+
+/* Register page specific heading styles (brand + page heading) */
+.brand-title {
+  font-size: var(--brand-font-size);
+  color: var(--brand-color);
+  font-family: var(--brand-font-family);
+  font-weight: var(--brand-font-weight);
+  line-height: var(--brand-line-height);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: var(--brand-margin-bottom);
+}
+
+/* Header-specific brand — gradient text to stand out on the dark nav background */
+.nav-brand-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--brand-gradient-start), var(--brand-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: block;
+}
+
+.page-heading {
+  font-size: var(--page-heading-size);
+  color: var(--brand-color);
+  font-weight: var(--page-heading-weight);
+  margin-top: 6px;
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .brand-title { font-size: var(--brand-mobile-size); }
+  .page-heading { font-size: var(--page-heading-mobile-size); }
+}
+
+.login-btn,
+.login-button {
+  width: 100%;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-btn:hover,
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(24, 40, 72, 0.3);
+}
+
+/* ========= FOOTER ========= */
+.site-footer {
+  background: #182848;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.2rem;
+  }
+  .home-sub {
+    font-size: 1rem;
+  }
+  .raise-form-card {
+    padding: 2rem;
+  }
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+/* ========= COMPLAINTS TABLE ========= */
+.page-title {
+  font-size: 3.4rem;
+  font-weight: 800;
+  margin: 0 0 0.6rem 0;
+  color: #0f172a;
+  line-height: 1.02;
+}
+.table-card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(2,6,23,0.06);
+  max-width: 820px;
+  margin: 18px auto; /* center the card */
+  border: 1px solid #e6edf3;
+}
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.complaints-table thead th {
+  text-align: left;
+  padding: 16px 20px;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: 1px solid #e6edf3;
+  background: transparent;
+  font-size: 0.98rem;
+}
+.complaints-table tbody td {
+  padding: 16px 20px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+  font-size: 0.96rem;
+}
+.table-wrapper { overflow-x: auto; }
+.complaints-table tbody tr:hover { background: #fbfdff; }
+.complaints-table td div { word-break: break-word; }
+/* Title should stay on a single line and ellipsize if too long */
+.complaint-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-yellow { background: #fef9c3; color: #92400e; }
+.priority-badge { display:inline-block; padding:6px 10px; border-radius:12px; font-weight:700 }
+.priority-badge.high { background:#ffd7e8; color:#7b1f58 }
+.priority-badge.medium { background:#ffe8cc; color:#7a4a00 }
+.priority-badge.low { background:#e6f4ff; color:#0b4a66 }
+
+/* Vote button and cell styling */
+.vote-cell { display:flex; align-items:center; gap:10px; }
+.vote-cell .vote-count { font-weight:700; min-width: 28px; text-align:center; }
+.btn-vote { background: linear-gradient(90deg, var(--brand-gradient-start), var(--brand-gradient-end)); color: #fff; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; box-shadow: 0 4px 12px rgba(59,130,246,0.18); }
+.btn-vote:hover { transform: translateY(-1px); }
+.btn-vote:active { transform: translateY(0); }
+/* Voted state visual */
+.btn-vote.voted { background: #e5e7eb; color: #111827; box-shadow: none; }
+.btn-view { background: #fff; border: 1px solid #e6edf3; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; color: #0f172a }
+.btn-view:hover { background: #f8fafc }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal-card {
+  background: #fff;
+  padding: 20px 22px;
+  border-radius: 10px;
+  max-width: 760px;
+  width: 92%;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.24);
+  position: relative;
+}
+.modal-close { position: absolute; right: 10px; top: 8px; background: transparent; border: none; font-size: 18px; cursor: pointer }
+
+/* ========= FEEDBACK PAGE ========= */
+.feedback-page .page-title { font-size: 3.2rem; margin-bottom: 0.4rem }
+.feedback-page .page-sub { color: #475569; margin-bottom: 18px }
+.feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; max-width: 980px; margin: 0 auto }
+.feedback-left .card, .feedback-right .card { border-radius: 10px; display:flex; flex-direction:column; align-items:center }
+.feedback-stack { max-width: 820px; margin: 0 auto; display:flex; flex-direction:column; gap:20px; align-items:center }
+.feedback-block { width: 100%; }
+.rating-stars { display: flex; gap: 8px; align-items: center; margin-top: 8px }
+.star { background:#fff; border:1px solid #e6edf3; padding:8px 10px; border-radius:6px; cursor:pointer; font-size:18px }
+.star.filled { background: #fff4d9; color: #f59e0b; border-color: #fde68a }
+.feedback-right .input.textarea { min-height: 360px; width: 100%; resize:vertical }
+.feedback-left .btn-submit { display: none; }
+.feedback-right .btn-submit { width: 90%; margin: 18px auto 0; display: block }
+
+/* ensure inputs inside feedback cards expand to available width and are centered */
+.feedback-left .input, .feedback-right .input, .feedback-left .textarea, .feedback-right .textarea { width: 90%; box-sizing: border-box }
+
+.feedback-submit-button {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.9rem 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  border-radius: 0.6rem;
+  min-width: 220px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 980px) {
+  .feedback-grid { grid-template-columns: 1fr }
+  .feedback-right { order: 2 }
+}
+
+/* Support page styles */
+.support-hero { display:flex; gap:28px; align-items:flex-start; margin: 0 auto 24px; max-width: 1200px; }
+.support-title { flex: 1 1 40%; color: #182848; margin: 0; text-align: left }
+.support-title h1 { font-size: clamp(36px, 5.2vw, 48px); margin-bottom: 6px }
+.support-title h3 { font-size: 1.3rem; margin-bottom: 8px; color:#213a66 }
+.support-form { flex: 1 1 55%; padding: 18px; margin: 0 }
+.support-form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start }
+.support-left { display:flex; flex-direction:column }
+.inline-fields { display:flex; flex-direction:column; gap:12px }
+.inline-fields input { width:100%; padding:12px 14px; border-radius:8px; border:1px solid #dbe7f5 }
+.support-right textarea { width:100%; padding:14px; border-radius:8px; border:1px solid #dbe7f5; min-height: 220px }
+.support-form .btn-submit { width:100%; background: linear-gradient(135deg,#3f6bb8,#18305b); color:#fff; padding:14px; border-radius:8px; font-weight:700 }
+.support-faq ul { margin-top:12px; list-style: disc; padding-left: 20px }
+
+@media (max-width: 900px) {
+  .support-hero { flex-direction:column }
+  .support-form-grid { grid-template-columns: 1fr }
+  .inline-fields { flex-direction:column }
+}
+
+/* Desktop-specific tweaks to improve alignment */
+/* Keep stacked layout even on desktop to match requested design */
+@media (min-width: 901px) {
+  .support-hero { align-items: flex-start; justify-content: center }
+  .support-title { text-align: left; padding-right: 12px; max-width: 520px }
+  .support-form { padding-left: 12px; max-width: 680px }
+  /* still stacked columns for inputs and message to match the requested layout */
+  .support-form-grid { grid-template-columns: 1fr }
+  .inline-fields input { min-width: 0 }
+}

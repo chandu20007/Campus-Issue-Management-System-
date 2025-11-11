@@ -1,0 +1,9 @@
+Flask
+Flask-Cors
+pymongo
+python-dotenv
+PyJWT
+certifi
+dnspython
+marshmallow
+pytest
