@@ -16,3 +16,21 @@ node_modules/
 .vscode/
 .env
 
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.class
+
+# pytest cache
+.pytest_cache/
+
+# Node
+node_modules/
+/dist/
+/build/
+
+# Vite/logs
+.vscode/
+.env
+
